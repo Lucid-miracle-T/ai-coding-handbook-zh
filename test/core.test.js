@@ -12,6 +12,10 @@ test('valid fixture and rejected mutations',()=>{
     assert.throws(()=>validate([sample[0],{...sample[1],...change}],groups))
 })
 const data=existsSync('content/terms.json')?JSON.parse(readFileSync('content/terms.json')):sample
+test('reject markup even when both catalog and entries agree',()=>{
+  const bad='<img src=x onerror=alert(1)>'
+  assert.throws(()=>validate(sample.map(t=>({...t,category:bad})),{[bad]:sample.map(t=>t.slug)}),/category/)
+})
 test('project prefix, responsive navigation, search and clipboard',async t=>{
   const server=serve()
   t.after(()=>server.close())
@@ -35,6 +39,12 @@ test('project prefix, responsive navigation, search and clipboard',async t=>{
     for(const q of [pr.zh,'Pull Request','pr']){
       await input.fill(q)
       assert(await page.locator('a[href="terms/pull-request/"]').isVisible())
+    }
+    for(const item of data){
+      for(const q of [item.zh,item.en,...item.aliases]){
+        await input.fill(q)
+        assert(await page.locator('a[href="terms/'+item.slug+'/"]').isVisible(),q)
+      }
     }
     await input.fill('xxxxx123')
     await page.click('#clear')

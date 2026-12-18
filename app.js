@@ -7,8 +7,8 @@ if($('input')){
     const active=buttons.find(b=>b.getAttribute('aria-pressed')==='true')
     let count=0
     for(const card of cards){
-      const haystack=card.querySelector('h2').textContent+' '+card.dataset.alias
-      card.hidden=(active!==buttons[0] && card.querySelector('em').textContent!==active.textContent)||!normalize(haystack).includes(normalize(input.value))
+      const fields=[card.querySelector('h2').firstChild.textContent,card.querySelector('h2 span').textContent,...JSON.parse(card.dataset.alias)]
+      card.hidden=(active!==buttons[0] && card.querySelector('em').textContent!==active.textContent)||!fields.some(f=>normalize(f).includes(normalize(input.value)))
       if(!card.hidden)count++
     }
     $('output').textContent='共 '+count+' 条'
