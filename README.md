@@ -1,6 +1,6 @@
 # AI Coding Handbook 中文手册
 
-**v0.1.1 · 早期公开测试版**　[在线阅读](https://lucid-miracle-t.github.io/ai-coding-handbook-zh/) · [反馈问题](https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues/new) · [参与贡献](CONTRIBUTING.md)
+**v0.1.2 · 早期公开测试版**　[在线阅读](https://lucid-miracle-t.github.io/ai-coding-handbook-zh/) · [反馈问题](https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues/new) · [参与贡献](CONTRIBUTING.md)
 
 第一次让 AI 改代码，助手说“已提交，冒烟测试通过”，你该检查什么？先查[提交](https://lucid-miracle-t.github.io/ai-coding-handbook-zh/terms/commit/)和[冒烟测试](https://lucid-miracle-t.github.io/ai-coding-handbook-zh/terms/smoke-test/)，再用词条里的提示词追问具体操作和结果。
 
