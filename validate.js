@@ -12,8 +12,9 @@ export function validate(rows, groups) {
   for(const t of rows){
     const check = (ok,k)=>assert(ok, t.slug+' / '+k)
     check(string(t.category) && string(t.slug) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug) && Object.hasOwn(groups,t.category) && groups[t.category].includes(t.slug),'catalog')
-    for(const k of ['zh','en','explanation','scenario','misconception']) check(string(t[k]),k)
+    for(const k of ['zh','en','simple','explanation','scenario','misconception']) check(string(t[k]),k)
     check(/[一-龥]/.test(t.zh) && /[a-z]/i.test(t.en),'names')
+    check(t.analogy===null || string(t.analogy),'analogy')
     check(t.prompt===null || string(t.prompt),'prompt')
     for(const a of [t.aliases,t.related]) check(Array.isArray(a) && a.every(string) && new Set(a).size===a.length,'list')
     check(t.related.length && t.related.every(id=>ids.has(id)&&id!==t.slug),'related')

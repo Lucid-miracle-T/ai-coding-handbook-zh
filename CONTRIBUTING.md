@@ -6,6 +6,8 @@ content/terms.json 是 UTF-8 JSON 对象数组。每项必填如下，内容为�
 |slug / category|从 catalog.json 中按分类取稳定短名，唯一，不随标题改变|
 |zh / en|中文名、完整英文名，字符串|
 |aliases|字符串数组，包含缩写与常用别名|
+|simple|一句话说明用途，用在卡片和详情开头|
+|analogy|贴近生活的类比，不适合则为 null|
 |explanation / scenario / misconception|分别用一句或两句解释含义、具体场景、错误理解与纠正|
 |prompt|可直接交给助手的具体指令，写明检查目标和可验证输出，不适用时为 null|
 |related|至少一个其他词条 slug，不重复|

@@ -28,14 +28,32 @@ page(`<section class="intro"><div class="label">FIELD GUIDE　/　开发者词�
 <nav aria-label="按类别筛选">${map(['全部',...Object.keys(groups)],(g,i)=>`<button aria-pressed="${!i}">${esc(g)}</button>`)}</nav>
 <div class="summary"><strong>术语索引</strong><output aria-live="polite">共 ${rows.length} 条</output></div>
 <div class="grid">${map(terms,(t,i)=>`<a class="card" data-alias="${esc(JSON.stringify([...t.aliases,t.slug]))}" href="terms/${t.slug}/">
-<div class="meta"><em>${esc(t.category)}</em><small>/ ${num(i+1)}</small></div><h2>${name(t)}</h2><p>${esc(t.explanation)}</p><div class="tail">${esc(t.aliases[0]||'查看词条')} <b>↗</b></div></a>`)}</div>
+<div class="meta"><em>${esc(t.category)}</em><small>/ ${num(i+1)}</small></div><h2>${name(t)}</h2><p>${esc(t.simple)}</p><div class="tail">${esc(t.aliases[0]||'查看词条')} <b>↗</b></div></a>`)}</div>
 <div hidden id="empty">没有匹配的术语。<button id="clear">清除搜索和筛选</button></div>`)
-for(const t of terms)page(`<article><a href="../../">← 全部术语</a>
+// 正文只链接每个概念第一次出现的位置。避免把日常动词误作别名。
+const labels=new Map(terms.map(t=>[t.zh,t.slug]))
+for(const [label,id] of Object.entries({Git:'git',PR:'pull-request',MCP:'mcp',API:'api',命令行:'cli',持续交付:'ci-cd',持续部署:'ci-cd'})){
+  if(bySlug(id))labels.set(label,id)
+}
+const pattern=new RegExp([...labels.keys()].sort((a,b)=>b.length-a.length)
+  .map(s=>/^[A-Za-z]+$/.test(s)?'\\b'+s+'\\b':s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu')
+for(const t of terms){
+  const seen=new Set([t.slug])
+  const prose=s=>esc(s).replace(pattern,label=>{
+    const id=labels.get(label)
+    if(seen.has(id))return label
+    seen.add(id)
+    return '<a class="term" href="../'+id+'/">'+label+'</a>'
+  })
+  page(`<article><a href="../../">← 全部术语</a>
 <div class="label">${esc(t.category)}　 /　${num(terms.indexOf(t)+1)}</div>
 <h1>${name(t)}</h1>${t.aliases.length?'<small>也称　'+esc(t.aliases.join(' · '))+'</small>':''}
-<p class="lead">${esc(t.explanation)}</p>
-<h2>在项目中</h2><p>${esc(t.scenario)}</p><h2>常见误区</h2><p>${esc(t.misconception)}</p>
+<p class="lead">${prose(t.simple)}</p>
+<p>${prose(t.explanation)}</p>
+${t.analogy?`<p class="analogy"><strong>打个比方</strong>${esc(t.analogy)}</p>`:''}
+<h2>在项目中</h2><p>${prose(t.scenario)}</p><h2>常见误区</h2><p>${prose(t.misconception)}</p>
 ${t.prompt?`<aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">${esc(t.prompt)}</p></aside>`:''}
 <h2>关联术语</h2>${map(t.related,id=>`<a class="link" href="../${id}/">${name(bySlug(id))} ↗</a>`)}
 <h2>参考来源</h2>${map(t.sources,s=>`<div><a class="link" referrerpolicy="no-referrer" href="${esc(s.url)}">${esc(s.title)} ↗</a> <small>${s.status==='pending'?'待核实':'已核对'}</small></div>`)}</article>`,t)
+}
 console.log('Built',rows.length,'terms')

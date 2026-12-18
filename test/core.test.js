@@ -8,7 +8,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {groups,sample} from './sample.js'
 test('valid fixture and rejected mutations',()=>{
   validate(sample,groups)
-  for(const change of [{slug:'git'},{related:['bad']},{prompt:''},{sources:[]},{category:'其他'},{zh:'<b>'},{sources:[{title:'x',url:'javascript:void(0)',status:'verified'}]}])
+  for(const change of [{simple:''},{analogy:'<img>'},{slug:'git'},{related:['bad']},{prompt:''},{sources:[]},{category:'其他'},{zh:'<b>'},{sources:[{title:'x',url:'javascript:void(0)',status:'verified'}]}])
     assert.throws(()=>validate([sample[0],{...sample[1],...change}],groups))
 })
 const data=existsSync('content/terms.json')?JSON.parse(readFileSync('content/terms.json')):sample
@@ -68,8 +68,18 @@ test('project prefix, responsive navigation, search and clipboard',async t=>{
       await page.goto(root+'terms/'+item.slug+'/')
       await fit()
       assert((await page.textContent('h1')).includes(item.zh))
+      assert.equal(await page.textContent('.lead'),item.simple)
+      assert.equal(await page.locator('.analogy').count(),item.analogy?1:0)
+      const links=await page.locator('a.term').evaluateAll(els=>els.map(a=>a.href))
+      assert.equal(links.length,new Set(links).size)
+      for(const url of links)assert(data.some(x=>x.slug!==item.slug && url===root+'terms/'+x.slug+'/'),url)
+      if(item.slug==='integration-test'){
+        await page.getByRole('link',{name:'数据库',exact:true}).click()
+        assert.equal(page.url(),root+'terms/database/')
+        await page.goBack()
+      }
       if(item.prompt)assert.equal(await page.textContent('#prompt'),item.prompt)
-      assert.deepEqual(await page.locator('a[href^="../"]:not([href="../../"])').evaluateAll(els=>els.map(a=>a.href)),item.related.map(id=>root+'terms/'+id+'/'))
+      assert.deepEqual(await page.locator('a.link[href^="../"]').evaluateAll(els=>els.map(a=>a.href)),item.related.map(id=>root+'terms/'+id+'/'))
     }
   }
   assert.deepEqual(errors,[])
