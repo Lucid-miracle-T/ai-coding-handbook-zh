@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集成测试 · AI 编程手册</title><link rel="stylesheet" href="../../style.css"><script defer src="../../app.js"></script>
+<body id="top"><header><a href="../../"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.1 · 公开测试</small></header>
+<main><article><a href="../../">← 全部术语</a>
+<div class="label">测试质量　 /　21</div>
+<h1>集成测试 <span lang="en">Integration Test</span></h1><small>也称　联调测试</small>
+<p class="lead">把几个部分接起来，检查它们能不能配合。</p>
+<p><a class="term" href="../unit-test/">单元测试</a>检查每个部分单独工作时的表现。把它们连起来，还得看一边发出的信息，另一边能否正确接收和使用。</p>
+<p class="analogy"><strong>打个比方</strong>像试水管接头。两段管子各自完好，接起来才知道会不会漏水。</p>
+<h2>在项目中</h2><p>在测试网站下单后，检查<a class="term" href="../backend/">后端</a>有没有把订单写进<a class="term" href="../database/">数据库</a>，再读回来核对数量和金额。</p><h2>常见误区</h2><p>只看到“下单成功”还不够。如果要验证订单有没有存好，就得查实际保存的记录。</p>
+<aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">请设计一个检查订单保存的例子。买 2 本每本 15 元的书，说明保存后要查哪条记录、核对哪些数字。</p></aside>
+<h2>关联术语</h2><a class="link" href="../unit-test/">单元测试 <span lang="en">Unit Test</span> ↗</a><a class="link" href="../e2e-test/">端到端测试 <span lang="en">End-to-End Test</span> ↗</a><a class="link" href="../backend/">后端 <span lang="en">Backend</span> ↗</a>
+<h2>参考来源</h2><div><a class="link" referrerpolicy="no-referrer" href="https://martinfowler.com/bliki/IntegrationTest.html">Martin Fowler · 集成测试 ↗</a> <small>已核对</small></div></article></main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>

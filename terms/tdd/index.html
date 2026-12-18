@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测试驱动开发 · AI 编程手册</title><link rel="stylesheet" href="../../style.css"><script defer src="../../app.js"></script>
+<body id="top"><header><a href="../../"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.1 · 公开测试</small></header>
+<main><article><a href="../../">← 全部术语</a>
+<div class="label">测试质量　 /　24</div>
+<h1>测试驱动开发 <span lang="en">Test-Driven Development</span></h1><small>也称　TDD</small>
+<p class="lead">先写一个能发现问题的测试，再动手实现功能。</p>
+<p>先看到测试因为功能缺失而失败，再写刚够让它通过的代码。最后整理代码，确认结果仍然正确。</p>
+
+<h2>在项目中</h2><p>要让空搜索框显示全部词条，可以先写一个<a class="term" href="../unit-test/">单元测试</a>，要求输入空文字时返回完整列表。看到它失败后，再补上处理逻辑。</p><h2>常见误区</h2><p>测试一开始就通过了，可能是功能已经存在，也可能是测试没有检查到关键结果。先查原因。</p>
+<aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">请用“空搜索框显示全部词条”演示先写测试、再实现、最后整理的过程。写出每步怎样判断对错。</p></aside>
+<h2>关联术语</h2><a class="link" href="../unit-test/">单元测试 <span lang="en">Unit Test</span> ↗</a><a class="link" href="../regression-test/">回归测试 <span lang="en">Regression Test</span> ↗</a><a class="link" href="../code-review/">代码评审 <span lang="en">Code Review</span> ↗</a>
+<h2>参考来源</h2><div><a class="link" referrerpolicy="no-referrer" href="https://martinfowler.com/bliki/TestDrivenDevelopment.html">Martin Fowler · 测试驱动开发 ↗</a> <small>已核对</small></div></article></main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>

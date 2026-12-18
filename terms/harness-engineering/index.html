@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能体运行框架工程 · AI 编程手册</title><link rel="stylesheet" href="../../style.css"><script defer src="../../app.js"></script>
+<body id="top"><header><a href="../../"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.1 · 公开测试</small></header>
+<main><article><a href="../../">← 全部术语</a>
+<div class="label">产品工程　 /　30</div>
+<h1>智能体运行框架工程 <span lang="en">Harness Engineering</span></h1><small>也称　驾驭工程</small>
+<p class="lead">给编程助手备好工具、划清权限，并告诉它怎么检查结果。</p>
+<p>这里指围绕<a class="term" href="../agent/">智能体</a>安排工作条件。助手要能找到项目说明、看懂测试结果，还要知道失败时何时停下来请人处理。这个词的中文译名尚未统一。</p>
+<p class="analogy"><strong>打个比方</strong>像给学徒安排工位，放好图纸和量尺，标出哪些机器需要师傅在场才能用。</p>
+<h2>在项目中</h2><p>让助手改搜索功能时，只允许它修改搜索相关文件。改完自动做<a class="term" href="../regression-test/">回归测试</a>，如果旧功能坏了就停下并报告。</p><h2>常见误区</h2><p>只写一句“不要改错文件”仍可能误改。还要实际限制可写范围，并检查它最后改了哪些文件。</p>
+<aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">请为“只修搜索框”列出助手能改的文件范围、完成后要做的检查，以及需要停下来问我的情况。先不要改文件。</p></aside>
+<h2>关联术语</h2><a class="link" href="../agent/">智能体 <span lang="en">AI Agent</span> ↗</a><a class="link" href="../mcp/">模型上下文协议 <span lang="en">Model Context Protocol</span> ↗</a><a class="link" href="../subagent/">子智能体 <span lang="en">Subagent</span> ↗</a>
+<h2>参考来源</h2><div><a class="link" referrerpolicy="no-referrer" href="https://openai.com/index/harness-engineering/">OpenAI · Harness Engineering 实践 ↗</a> <small>已核对</small></div></article></main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>
