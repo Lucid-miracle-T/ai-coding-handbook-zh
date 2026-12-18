@@ -1,0 +1,41 @@
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync,rmSync} from 'node:fs'
+import {validate} from './validate.js'
+const read=p=>JSON.parse(readFileSync(p,'utf8'))
+const groups=read('catalog.json')
+const rows=validate(read('content/terms.json'),groups)
+const bySlug=id=>rows.find(x=>x.slug===id)
+const terms=Object.values(groups).flat().map(bySlug)
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;')
+const map=(a,f)=>a.map(f).join('')
+const num=n=>String(n).padStart(2,'0')
+const name=t=>esc(t.zh)+' <span lang="en">'+esc(t.en)+'</span>'
+rmSync('dist',{recursive:true,force:true})
+mkdirSync('dist')
+for(const file of ['style.css','app.js'])copyFileSync(file,'dist/'+file)
+function page(body,t){
+  const base=t?'../../':'./'
+  const dir=t?'dist/terms/'+t.slug:'dist'
+  mkdirSync(dir,{recursive:true})
+  writeFileSync(dir+'/index.html',`<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${t?esc(t.zh)+' · ':''}AI 编程手册</title><link rel="stylesheet" href="${base}style.css"><script defer src="${base}app.js"></script>
+<body><header><a href="${base}"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>中文试读版</small></header>
+<main>${body}</main><footer>AI CODING HANDBOOK　 /　 本地候选稿 <a href="#top">回到顶部 ↑</a></footer></body></html>`)
+}
+page(`<section class="intro"><div class="label">FIELD GUIDE　/　开发者词典</div><h1>读懂 AI 编程术语<span>。</span></h1>
+<p>从一个词开始，看看它在项目中怎么用，再试试给助手下指令。</p></section>
+<label><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索术语" placeholder="搜索中文、英文或缩写，如 PR"><kbd>/</kbd></label>
+<nav aria-label="按类别筛选">${map(['全部',...Object.keys(groups)],(g,i)=>`<button aria-pressed="${!i}">${esc(g)}</button>`)}</nav>
+<div class="summary"><strong>术语索引</strong><output aria-live="polite">共 ${rows.length} 条</output></div>
+<div class="grid">${map(terms,(t,i)=>`<a class="card" data-alias="${esc(t.aliases.join(' '))} ${t.slug}" href="terms/${t.slug}/">
+<div class="meta"><em>${esc(t.category)}</em><small>/ ${num(i+1)}</small></div><h2>${name(t)}</h2><p>${esc(t.explanation)}</p><div class="tail">${esc(t.aliases[0]||'查看词条')} <b>↗</b></div></a>`)}</div>
+<div hidden id="empty">没有匹配的术语。<button id="clear">清除搜索和筛选</button></div>`)
+for(const t of terms)page(`<article><a href="../../">← 全部术语</a>
+<div class="label">${esc(t.category)}　 /　${num(terms.indexOf(t)+1)}</div>
+<h1>${name(t)}</h1>${t.aliases.length?'<small>也称　'+esc(t.aliases.join(' · '))+'</small>':''}
+<p class="lead">${esc(t.explanation)}</p>
+<h2>在项目中</h2><p>${esc(t.scenario)}</p><h2>常见误区</h2><p>${esc(t.misconception)}</p>
+${t.prompt?`<aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">${esc(t.prompt)}</p></aside>`:''}
+<h2>关联术语</h2>${map(t.related,id=>`<a class="link" href="../${id}/">${name(bySlug(id))} ↗</a>`)}
+<h2>参考来源</h2>${map(t.sources,s=>`<div><a class="link" referrerpolicy="no-referrer" href="${esc(s.url)}">${esc(s.title)} ↗</a> <small>${s.status==='pending'?'待核实':'已核对'}</small></div>`)}</article>`,t)
+console.log('Built',rows.length,'terms')

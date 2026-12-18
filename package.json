@@ -1,0 +1,16 @@
+{
+  "name": "ai-coding-handbook-zh",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/*.test.js",
+    "preview": "node preview.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
