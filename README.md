@@ -1,10 +1,20 @@
 # AI Coding Handbook 中文手册
-面向第一次指挥编码助手的开发者。先查任务里的陌生词，再读例子和误区，最后把提示词中的任务换成自己的需求，检查实际输出。
 
-当前为本地候选稿，尚未发布。见 [贡献指南](CONTRIBUTING.md) 和 [选型记录](RESEARCH.md)。
+**v0.1.1 · 早期公开测试版**　[在线阅读](https://lucid-miracle-t.github.io/ai-coding-handbook-zh/) · [反馈问题](https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues/new) · [参与贡献](CONTRIBUTING.md)
 
-## 授权计划
-拟将自有构建脚本、样式、模板和测试按 [MIT](https://opensource.org/license/mit) 提供，将原创词条、提示词与说明文档按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。网页同时承载两者，分别保留代码许可与内容署名、来源、许可链接和改动说明。外链材料由原权利人授权。公开前需确认权属、署名与许可文本，本草案尚未授予许可。
+第一次让 AI 改代码，助手说“已提交，冒烟测试通过”，你该检查什么？先查[提交](https://lucid-miracle-t.github.io/ai-coding-handbook-zh/terms/commit/)和[冒烟测试](https://lucid-miracle-t.github.io/ai-coding-handbook-zh/terms/smoke-test/)，再用词条里的提示词追问具体操作和结果。
+
+手册收录 30 个词条，分为 AI 基础、AI 工具、开发基础、测试质量和产品工程。输入中文、英文或缩写即可搜索。点击正文中带下划线的术语，可以继续查阅。阅读无需账号、数据库或 AI API。
+
+![中文手册首页，展示搜索框、分类和术语卡片](screenshots/home.png)
+
+[查看手机上的集成测试词条截图](screenshots/mobile.png)
+
+## 使用与反馈
+
+内容经 AI 辅助起草和编辑，尚未经过系统的真人新手可用性测试。例子用于说明概念，复制提示词前请检查任务范围和权限，移除真实凭据与个人信息。查阅[来源说明](content/SOURCES.md)和[选型记录](RESEARCH.md)。
+
+发现解释难懂、链接失效或页面异常时，请在 [Issues](https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues) 附上词条链接、遇到的问题和预期结果。报告页面问题时请补充浏览器、屏幕宽度和复现步骤。请勿公开敏感日志或未脱敏截图。
 
 ## 本地使用
 需要 Node.js 22 或更新版本。仅构建和预览不需要安装第三方包。
@@ -19,8 +29,15 @@ npm run preview
 ## 验证
 在已安装 Edge 的机器执行 npm ci、npm run build、npm test。其他 Chromium 通道可通过 BROWSER_CHANNEL 指定，例如 chrome。测试会在无头浏览器中读写剪贴板，运行前保存重要剪贴板内容。node test/fixture.js 用两条独立样本验证模板。测试不访问外部参考站点。
 
-## 发布清单
-1. 确认所有贡献的许可范围与署名，补齐代码许可文件和网页内容署名。确认目标账号和仓库可用，获得公开授权。
-2. 复核 [来源记录](content/SOURCES.md)，检查提交历史与构建产物。重新安装锁定依赖，构建并运行测试。
-3. 只把 dist 的内容作为部署分支根目录，放置空的 .nojekyll 文件。在 [GitHub Pages 设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 选择该分支根目录。不要发布整个工作区。
-4. 部署后从真实 HTTPS 地址访问首页和深链接，检查样式、搜索、分类、剪贴板与手机布局，再决定是否对外宣布。失败时恢复上一个已验收的部署版本。
+## 发布方式
+
+从要发布的提交执行构建与测试。仅将 dist 中的静态文件（含 .nojekyll 与 LICENSE.txt）发布到 gh-pages 分支根目录。GitHub Pages 设置为从该分支的根目录部署。上线后复查首页、深链接、搜索、复制和窄屏布局。
+
+## 许可范围
+
+| 材料 | 许可 |
+| --- | --- |
+| 自有 JavaScript、模板、样式、构建与预览脚本、自动化测试 | [MIT](LICENSE)，复制或分发代码时保留版权与许可声明 |
+| 有权授权的原创词条、示例提示词、文档正文和截图中的原创内容 | [CC BY 4.0](LICENSE-CONTENT.md)，复用时署名、链接来源和许可，并标注改动 |
+
+生成的网页同时包含代码和内容，各部分分别适用上述许可。第三方依赖及外部参考资料遵循各自的许可。引用链接不代表获得转载权。

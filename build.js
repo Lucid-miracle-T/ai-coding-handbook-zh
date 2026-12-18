@@ -11,6 +11,8 @@ const num=n=>String(n).padStart(2,'0')
 const name=t=>esc(t.zh)+' <span lang="en">'+esc(t.en)+'</span>'
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist')
+copyFileSync('LICENSE','dist/LICENSE.txt')
+writeFileSync('dist/.nojekyll','')
 for(const file of ['style.css','app.js'])copyFileSync(file,'dist/'+file)
 function page(body,t){
   const base=t?'../../':'./'
@@ -19,8 +21,8 @@ function page(body,t){
   writeFileSync(dir+'/index.html',`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t?esc(t.zh)+' · ':''}AI 编程手册</title><link rel="stylesheet" href="${base}style.css"><script defer src="${base}app.js"></script>
-<body id="top"><header><a href="${base}"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>中文试读版</small></header>
-<main>${body}</main><footer>AI CODING HANDBOOK　 /　 本地候选稿 <a href="#top">回到顶部 ↑</a></footer></body></html>`)
+<body id="top"><header><a href="${base}"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.1 · 公开测试</small></header>
+<main>${body}</main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>`)
 }
 page(`<section class="intro"><div class="label">FIELD GUIDE　/　开发者词典</div><h1>读懂 AI 编程术语<span>。</span></h1>
 <p>从一个词开始，看看它在项目中怎么用，再试试给助手下指令。</p></section>

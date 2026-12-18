@@ -1,4 +1,16 @@
 # 贡献指南
+
+无需写代码也可以参与。先搜索[已有问题](https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues)，没有重复记录时可[提交反馈](https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues/new)。请说明哪一句难懂、你怎样理解它，并附上可靠出处或改写建议。不要贴出真实密钥或私人信息。
+
+## 修改和验证
+
+1. 从 main 创建分支，尽量让一次改动只解决一个问题。
+2. 词条使用原创中文。核对链接是否支持对应说法，禁止直接搬运或翻译未获授权的文字。
+3. 用 Node.js 22 或更新版本运行 npm ci、npm run build 和 npm test。默认浏览器为 Edge。页面改动请附上手机和桌面截图。无法执行的检查请明确说明。
+4. 发起拉取请求，说明理由、影响范围、验证结果和来源。提交前请确认你有权按本项目相应许可提供改动，代码适用 [MIT](LICENSE)，原创内容适用 [CC BY 4.0](LICENSE-CONTENT.md)。
+
+## 词条格式
+
 content/terms.json 是 UTF-8 JSON 对象数组。每项必填如下，内容为纯文本，禁止 HTML。
 
 |字段|要求|
