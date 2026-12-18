@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>上下文窗口 · AI 编程手册</title><link rel="stylesheet" href="../../style.css"><script defer src="../../app.js"></script>
-<body id="top"><header><a href="../../"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.1 · 公开测试</small></header>
+<body id="top"><header><a href="../../"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.2 · 公开测试</small></header>
 <main><article><a href="../../">← 全部术语</a>
 <div class="label">AI 基础　 /　03</div>
 <h1>上下文窗口 <span lang="en">Context Window</span></h1><small>也称　上下文长度 · 上下文限额</small>
-<p class="lead">助手一次回答能容纳的内容总量。</p>
-<p>这份容量通常用<a class="term" href="../token/">词元</a>来算。<a class="term" href="../system-prompt/">系统提示</a>、聊天记录、助手读到的文件和新回答都会占地方。</p>
+<p class="lead">模型一次能处理的输入和输出总量上限，通常用<a class="term" href="../token/">词元</a>（Token）衡量。不同模型的上限可能不同。</p>
+<p><a class="term" href="../system-prompt/">系统提示</a>、这次发给模型的聊天记录和文件内容，以及模型生成的回答，通常都占用窗口。单次回答能写多长，还要看模型的输出上限。</p>
 <p class="analogy"><strong>打个比方</strong>像一张书桌。书柜里还有很多资料，但桌上只能摊开一部分。</p>
 <h2>在项目中</h2><p>对话很长时，助手可能看不到最初那句“只调整手机页面”。继续前，先把这条要求和当前问题放在一起。</p><h2>常见误区</h2><p>聊天记录还在屏幕上，不代表模型每次都能读到全部记录。</p>
 <aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">请把当前任务压缩成三行，分别写目标、不能改的地方和下一步。缺失的要求写“待确认”。</p></aside>
