@@ -5,10 +5,12 @@ if($('input')){
   const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\s/_.-]+/g,'')
   function update(){
     const active=buttons.find(b=>b.getAttribute('aria-pressed')==='true')
+    const query=normalize(input.value)
+    const exact=cards.some(card=>JSON.parse(card.dataset.alias).some(a=>normalize(a)===query))
     let count=0
     for(const card of cards){
       const fields=[card.querySelector('h2').firstChild.textContent,card.querySelector('h2 span').textContent,...JSON.parse(card.dataset.alias)]
-      card.hidden=(active!==buttons[0] && card.querySelector('em').textContent!==active.textContent)||!fields.some(f=>normalize(f).includes(normalize(input.value)))
+      card.hidden=(active!==buttons[0] && card.querySelector('em').textContent!==active.textContent)||!fields.some(f=>exact ? normalize(f)===query : normalize(f).includes(query))
       if(!card.hidden)count++
     }
     $('output').textContent='共 '+count+' 条'

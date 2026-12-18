@@ -40,6 +40,7 @@ test('project prefix, responsive navigation, search and clipboard',async t=>{
       await input.fill(q)
       assert(await page.locator('a[href="terms/pull-request/"]').isVisible())
     }
+    assert.equal(await page.locator('.card:visible').count(),1,'PR should not match protocol or product')
     for(const item of data){
       for(const q of [item.zh,item.en,...item.aliases]){
         await input.fill(q)
@@ -51,8 +52,16 @@ test('project prefix, responsive navigation, search and clipboard',async t=>{
     await page.getByRole('button',{name:'开发基础'}).click()
     assert.equal(await page.locator('.card:visible').count(),data.filter(x=>x.category==='开发基础').length)
     await page.locator('a[href="terms/pull-request/"]').click()
+    const example=data.find(t=>t.prompt)
+    assert(example)
+    if(!pr.prompt)await page.goto(root+'terms/'+example.slug+'/')
     await page.click('#copy')
-    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),pr.prompt)
+    await page.getByRole('button',{name:'已复制'}).waitFor()
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),pr.prompt||example.prompt)
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
+    await page.click('#copy')
+    await page.getByRole('button',{name:'请手动复制'}).waitFor()
+    assert.equal(await page.evaluate(()=>getSelection().toString()),pr.prompt||example.prompt)
     await page.locator('article>a').first().click()
     assert.equal(page.url(),root)
     for(const item of data){
