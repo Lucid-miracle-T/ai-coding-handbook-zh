@@ -1,0 +1,810 @@
+[
+  {
+    "slug": "llm",
+    "category": "AI 基础",
+    "zh": "大语言模型",
+    "en": "Large Language Model",
+    "aliases": [
+      "LLM",
+      "大模型",
+      "大型语言模型"
+    ],
+    "explanation": "用大量文本训练出来的模型。编程助手里的生成式模型会根据已有内容预测接下来可能出现的片段，能写出流畅的代码，也可能猜错。",
+    "scenario": "团队需要把会议纪要整理成待办清单时，可让大语言模型抽取负责人、截止时间和事项，再由人工核对关键字段。",
+    "misconception": "误以为大语言模型内置可查询的知识库且回答必然正确；实际上知识停留在训练数据与提示上下文中，事实性结论需要检索或人工复核。",
+    "prompt": "请为一段约 300 字的中文需求描述生成待办清单。检查目标：每条待办包含事项、负责人、截止时间三个字段；无法从原文确定的字段写“待确认”。输出：纯文本表格，并在表格后列出所有“待确认”字段清单。",
+    "related": [
+      "token",
+      "hallucination",
+      "context-window"
+    ],
+    "sources": [
+      {
+        "title": "Google · 大语言模型入门",
+        "url": "https://developers.google.com/machine-learning/resources/intro-llms",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "token",
+    "category": "AI 基础",
+    "zh": "词元",
+    "en": "Token",
+    "aliases": [
+      "Token",
+      "令牌",
+      "词块"
+    ],
+    "explanation": "模型读写文本时使用的小片段。一个词可能拆成几个词元，空格和标点也可能占用额度。",
+    "scenario": "调用模型 API 前，工程师用分词工具估算提示词与预期输出的词元总数，判断是否超出上下文窗口并估算调用成本。",
+    "misconception": "把 token 等同于一个汉字或一个英文单词；实际上切分取决于模型的分词器，一个汉字可能占多个 token，一个英文单词也可能被拆成多个 token。",
+    "prompt": "给定一段不超过 200 字的中文文本，请使用目标模型的官方分词工具或文档说明的方式估算 token 数。检查目标：分别报告输入文本的 token 数、按 1.5 倍预留输出后的总预算、是否超出指定上下文上限。输出：三行纯文本（输入、预留后总预算、是否超限）并注明估算工具与版本；无法运行工具时说明缺口，不要编造数字。",
+    "related": [
+      "llm",
+      "context-window"
+    ],
+    "sources": [
+      {
+        "title": "OpenAI · 词元与计数",
+        "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "context-window",
+    "category": "AI 基础",
+    "zh": "上下文窗口",
+    "en": "Context Window",
+    "aliases": [
+      "Context Window",
+      "上下文长度",
+      "上下文限额"
+    ],
+    "explanation": "模型处理一次回答时能容纳的内容总量，通常按词元计算。对话历史、工具结果和新回答都可能占用它。",
+    "scenario": "长对话中助手开始忘记早期约束；开发者先核对总 token 数，再把历史消息摘要化并把关键事实放入系统提示或外部记忆。",
+    "misconception": "以为上下文窗口就是模型“记忆”的全部且越大越好；窗口只是单次推理可见范围，超出后不保留，且把无关内容全塞进去会增加成本并稀释关键信息。",
+    "prompt": "请分析一份给定的对话日志（附 token 统计）。检查目标：指出系统提示、历史消息、工具输出、当前问题各占多少 token；判断距离窗口上限的余量；给出保留关键事实的压缩方案。输出：表格加不超过 5 条行动建议，并标注仍需核实的数字。",
+    "related": [
+      "token",
+      "llm",
+      "agent"
+    ],
+    "sources": [
+      {
+        "title": "Claude · 上下文窗口",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "hallucination",
+    "category": "AI 基础",
+    "zh": "幻觉",
+    "en": "Hallucination",
+    "aliases": [
+      "AI 幻觉",
+      "模型幻觉",
+      "Hallucination"
+    ],
+    "explanation": "模型给出了貌似可信、实际与事实或材料不符的答案，例如编出一个根本不存在的函数。",
+    "scenario": "模型在回答政策问题时编造条款编号；团队要求先给出原文出处并链接到可访问文档，找不到则明确回答“未核实”。",
+    "misconception": "认为降低随机性（温度设为 0）就能消除幻觉；低温度只减少随机波动，不能保证事实正确，仍需检索、引用与人工复核。",
+    "prompt": "请依据我随后提供的材料回答我的问题。检查目标：每个事实性断言后标注来源（文档名加可点击链接或写“未核实”）；无法从给定材料确认的内容单独列为“未核实项”；断言与来源一一对应、无编造链接。输出：两部分纯文本，先答案后未核实清单。",
+    "related": [
+      "llm",
+      "system-prompt"
+    ],
+    "sources": [
+      {
+        "title": "OpenAI · 模型为何产生幻觉",
+        "url": "https://openai.com/index/why-language-models-hallucinate/",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "system-prompt",
+    "category": "AI 基础",
+    "zh": "系统提示",
+    "en": "System Prompt",
+    "aliases": [
+      "System Prompt",
+      "系统指令",
+      "开发者提示",
+      "系统提示词"
+    ],
+    "explanation": "应用给模型的一组指令，常用来规定角色、回答方式和工作边界。具体优先级取决于平台。",
+    "scenario": "客服机器人把“只依据知识库回答、不承诺退款、输出 JSON”写入系统提示，并在评测集中检查越权回答率与格式合规率。",
+    "misconception": "把系统提示当作绝对安全边界；它只是模型输入的组成部分，可能被提示注入绕过，还需要权限控制、输出校验与日志审计。",
+    "prompt": "请审查我随后提供的系统提示草稿。检查目标：是否明确角色、可做与不可做、输出格式、缺信息时的处理、引用要求；找出可被用户消息覆盖的模糊表述。输出：问题清单（原文片段、风险、改写建议）以及一版修订后的系统提示，不要添加未要求的权限。",
+    "related": [
+      "llm",
+      "hallucination",
+      "agent"
+    ],
+    "sources": [
+      {
+        "title": "Claude · 通过系统提示设定角色",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "agent",
+    "category": "AI 工具",
+    "zh": "智能体",
+    "en": "AI Agent",
+    "aliases": [
+      "Agent",
+      "AI Agent",
+      "代理"
+    ],
+    "explanation": "能围绕目标选择下一步操作的程序。例如它可以先读报错、再改代码，最后运行测试检查结果。",
+    "scenario": "代码维护智能体收到“修复登录页报错”后，先检索仓库、运行测试、修改代码、再运行测试并提交差异说明，全过程留下可审计日志。",
+    "misconception": "认为给聊天机器人加几个工具就叫智能体；真正的智能体需要明确目标、可观察状态、失败重试与人工接管机制，否则只是工具调用的封装。",
+    "prompt": "请把下面的任务拆成一个最小智能体执行方案。检查目标：列出目标、可用工具及权限、每一步的输入输出、成功判定、失败重试上限与人工接管条件；不得虚构不存在的工具。输出：编号步骤表加一张状态流转纯文本图。",
+    "related": [
+      "mcp",
+      "subagent",
+      "harness-engineering"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic · 构建有效的智能体",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "mcp",
+    "category": "AI 工具",
+    "zh": "模型上下文协议",
+    "en": "Model Context Protocol",
+    "aliases": [
+      "MCP",
+      "Model Context Protocol"
+    ],
+    "explanation": "让 AI 应用按统一方式连接外部工具和资料的开放协议。能发现某个工具，不代表已经获准使用它。",
+    "scenario": "团队把内部工单系统封装成 MCP 服务端，编辑器中的助手通过 MCP 客户端读取工单详情并调用查询工具，无需为每个助手单独写集成。",
+    "misconception": "把 MCP 当成某个厂商的私有插件格式；它本身是协议规范，具体支持范围和认证方式由各客户端与服务端实现决定，需要逐项核对。",
+    "prompt": "请为“查询工单状态”设计一个 MCP 服务端草案。检查目标：列出工具名、参数 JSON Schema、返回结构、错误码、鉴权方式与只读限制；标注哪些字段属于协议规范、哪些是本地约定。输出：JSON 示例加一节“待核实项”。",
+    "related": [
+      "agent",
+      "api"
+    ],
+    "sources": [
+      {
+        "title": "MCP 官方介绍",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "skill",
+    "category": "AI 工具",
+    "zh": "技能",
+    "en": "Agent Skill",
+    "aliases": [
+      "Skill",
+      "Agent Skill",
+      "代理技能"
+    ],
+    "explanation": "把一类任务的做法整理成助手能按需读取的说明，可附脚本和示例。不同工具对技能的加载方式可能不同。",
+    "scenario": "团队把“按公司模板生成发布说明”的步骤、模板和校验脚本打包成技能，智能体在收到发布请求时加载该技能并执行检查清单。",
+    "misconception": "把技能等同于模型微调或永远生效的提示词；技能通常是按需读取的上下文与脚本组合，本身不改变模型权重，也不会自动保证执行结果正确。",
+    "prompt": "请把下面的重复流程整理成一个技能草案。检查目标：技能名称与触发条件、输入前提、分步指令、所需脚本、输出格式、验收检查与失败处理；说明哪些内容适合放说明文档、哪些放脚本。输出：目录树加技能说明草稿，并列出 3 个验证用例。",
+    "related": [
+      "agent",
+      "subagent",
+      "mcp"
+    ],
+    "sources": [
+      {
+        "title": "Agent Skills 概览",
+        "url": "https://agentskills.io/what-are-skills",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "subagent",
+    "category": "AI 工具",
+    "zh": "子智能体",
+    "en": "Subagent",
+    "aliases": [
+      "Subagent",
+      "子代理",
+      "子 Agent"
+    ],
+    "explanation": "主助手为某个子任务委派的助手。它通常有自己的上下文，可以只带回调查结论。",
+    "scenario": "主智能体把“梳理认证模块调用链”交给只读子智能体调查，子智能体返回文件清单与结论，主智能体据此修改代码，避免调查细节占满主上下文。",
+    "misconception": "认为子智能体可以共享主对话的全部记忆且互相自动协商；多数实现中它们上下文隔离，必须通过明确的委派说明与结构化结果通信。",
+    "prompt": "请为一次代码调查编写子智能体委派提示。检查目标：任务边界、允许读取的路径与禁止操作、需要返回的字段、验证方式、何时停止并上报；不得要求子智能体修改文件（若任务只读）。输出：可直接复制的委派提示词加一张预期返回 JSON 示例。",
+    "related": [
+      "agent",
+      "context-window",
+      "skill"
+    ],
+    "sources": [
+      {
+        "title": "Claude Code · 子智能体",
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "cli",
+    "category": "AI 工具",
+    "zh": "命令行界面",
+    "en": "Command-Line Interface",
+    "aliases": [
+      "CLI",
+      "命令行",
+      "终端界面"
+    ],
+    "explanation": "用文字命令操作程序的方式。例如输入 git status 可以查看当前仓库的改动。",
+    "scenario": "持续集成流水线调用代码检查工具的 CLI，根据退出码判断是否阻断构建，并把标准输出保存为日志。",
+    "misconception": "认为 CLI 只是图形界面的简化版；CLI 的核心价值是可组合与可自动化，适合精确控制参数、管道处理与无界面环境。",
+    "prompt": "请为下面的日常任务写一条可复现的 CLI 命令序列。检查目标：每条命令说明用途、输入文件、预期标准输出、退出码含义；使用 --dry-run 或只读命令避免破坏性操作；标注需要本机安装的工具及版本。输出：编号命令块加验证步骤。",
+    "related": [
+      "api",
+      "git",
+      "ci-cd"
+    ],
+    "sources": [
+      {
+        "title": "AWS · 命令行界面",
+        "url": "https://aws.amazon.com/what-is/cli/",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "api",
+    "category": "AI 工具",
+    "zh": "应用程序编程接口",
+    "en": "Application Programming Interface",
+    "aliases": [
+      "API",
+      "接口",
+      "应用接口"
+    ],
+    "explanation": "软件之间约定好的调用方式，说明可以请求什么、要给哪些参数、会得到什么结果。",
+    "scenario": "前端通过订单 API 提交创建请求，后端返回订单号与状态；调用方先查接口文档和错误码，再实现重试与超时处理。",
+    "misconception": "把 API 当成数据库直连或永远稳定的契约；API 有版本、限流和变更策略，调用方需要按文档处理错误并关注弃用通知。",
+    "prompt": "请根据下面的接口描述生成调用示例和检查清单。检查目标：请求方法、URL、请求头、请求体字段及类型、成功与失败响应、幂等性、重试与超时策略；对文档未写明的字段标记“待确认”。输出：一份 curl 示例加一张核对表。",
+    "related": [
+      "mcp",
+      "cli",
+      "backend"
+    ],
+    "sources": [
+      {
+        "title": "MDN · API",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "frontend",
+    "category": "开发基础",
+    "zh": "前端",
+    "en": "Frontend",
+    "aliases": [
+      "Front-end",
+      "客户端界面",
+      "前端开发"
+    ],
+    "explanation": "用户直接看到和操作的部分。比如你在搜索框打字时，浏览器负责更新结果列表。",
+    "scenario": "登录页前端校验邮箱格式，调用后端接口后根据状态码展示错误提示，并在窄屏下调整表单布局。",
+    "misconception": "认为前端只写样式和页面；实际还包括状态管理、接口调用、输入校验、可访问性、性能优化与端到端验证。",
+    "prompt": "请审查下面的前端页面需求。检查目标：列出页面状态（加载、成功、空、错误）、需要的前端校验、可访问性要点（键盘、标签、对比度）、窄屏断点与接口依赖；标注无法从需求确认的行为。输出：检查表加 5 条验收用例。",
+    "related": [
+      "backend",
+      "api",
+      "e2e-test"
+    ],
+    "sources": [
+      {
+        "title": "MDN · 客户端与服务端",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "backend",
+    "category": "开发基础",
+    "zh": "后端",
+    "en": "Backend",
+    "aliases": [
+      "Back-end",
+      "服务端",
+      "后端开发"
+    ],
+    "explanation": "在服务器上处理请求的部分。例如收到修改订单的请求后，检查权限并保存变更。",
+    "scenario": "订单后端在创建订单时校验库存、写入数据库并记录审计日志，再通过 API 返回订单号和状态。",
+    "misconception": "把后端等同于数据库；后端还包括业务规则、权限控制、队列、缓存、任务调度和监控，数据库只是其中一层。",
+    "prompt": "请为下面的后端功能编写实现前检查清单。检查目标：输入校验、鉴权与授权、事务边界、幂等性、错误码、日志与指标、数据库迁移回滚；对缺失信息列出问题。输出：分组清单，每组至少 2 条可验证项，并给出一条最小集成测试建议。",
+    "related": [
+      "frontend",
+      "api",
+      "database"
+    ],
+    "sources": [
+      {
+        "title": "MDN · 服务端入门",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "database",
+    "category": "开发基础",
+    "zh": "数据库",
+    "en": "Database",
+    "aliases": [
+      "DB",
+      "数据库系统",
+      "数据库管理系统"
+    ],
+    "explanation": "按一定结构保存、查找和更新数据的集合。管理它的软件可以提供索引、权限或事务等功能。",
+    "scenario": "用户注册时数据库通过唯一约束阻止重复邮箱，并在事务中同时写入用户与初始配置，失败则整体回滚。",
+    "misconception": "认为加索引总能让查询更快；索引会增加写入与存储开销，是否有效取决于查询模式，需要用执行计划验证。",
+    "prompt": "请审查下面的表结构与查询。检查目标：主键与唯一约束、外键与删除策略、字段类型、索引是否匹配查询条件、事务范围、迁移与回滚方式；指出全表扫描风险并给出验证方法（如 EXPLAIN 输出字段）。输出：问题表加修订版建表语句和验证步骤，不执行真实写操作。",
+    "related": [
+      "backend",
+      "api"
+    ],
+    "sources": [
+      {
+        "title": "Oracle · 数据库介绍",
+        "url": "https://www.oracle.com/database/what-is-database/",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "git",
+    "category": "开发基础",
+    "zh": "Git 版本控制",
+    "en": "Git",
+    "aliases": [
+      "Git",
+      "版本控制系统",
+      "分布式版本控制"
+    ],
+    "explanation": "记录文件版本的分布式工具。你可以在本地查看历史、比较改动，再与他人合并工作。",
+    "scenario": "开发者在功能分支上多次提交，推送后发起合并请求，评审者根据提交历史与差异逐项检查。",
+    "misconception": "把 Git 当作自动云备份或只用于单人保存历史；Git 的核心是快照、分支和合并模型，远程托管只是协作层，冲突与提交质量仍需人工处理。",
+    "prompt": "请检查下面的仓库状态与最近提交记录。检查目标：当前分支、未提交改动、与目标分支的差异、提交信息是否说明动机、是否误提交密钥或大文件、是否需要新建分支；只给只读命令和结论。输出：现状摘要、风险清单、建议的下一步命令（不执行写操作）。",
+    "related": [
+      "commit",
+      "branch",
+      "pull-request"
+    ],
+    "sources": [
+      {
+        "title": "Pro Git · Git 是什么",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "commit",
+    "category": "开发基础",
+    "zh": "提交",
+    "en": "Git Commit",
+    "aliases": [
+      "Commit",
+      "提交记录",
+      "版本提交"
+    ],
+    "explanation": "在 Git 历史里记下一次项目快照。默认提交的是已经放入暂存区的内容，提交后仍需另行推送才能同步到远端。",
+    "scenario": "修复一个边界条件后，开发者只暂存相关文件，写清“修复空列表导致的崩溃”及验证方式，再创建提交。",
+    "misconception": "把提交当成保存按钮并频繁提交 tmp、fix 之类的信息；提交应是一个可理解、可回退的变更单元，说明应包含动机而非仅罗列文件名。",
+    "prompt": "请根据下面的差异与测试结果撰写提交说明并检查变更范围。检查目标：是否只包含本次任务的改动、是否有测试或验证证据、是否含生成文件或凭据；提交说明包含动机、改动摘要、验证方法与遗留问题。输出：一段提交信息草稿加变更范围清单；发现问题时先列出再改写。",
+    "related": [
+      "git",
+      "branch",
+      "code-review"
+    ],
+    "sources": [
+      {
+        "title": "Git · git commit 手册",
+        "url": "https://git-scm.com/docs/git-commit",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "branch",
+    "category": "开发基础",
+    "zh": "分支",
+    "en": "Git Branch",
+    "aliases": [
+      "Branch",
+      "代码分支",
+      "特性分支"
+    ],
+    "explanation": "Git 中指向某次提交的可移动名称。在当前分支上提交后，这个名称通常会跟着移到新提交。",
+    "scenario": "新功能从主分支切出特性分支，完成后通过合并请求评审并合回，主分支保持可发布状态。",
+    "misconception": "认为分支越多越乱所以长期只在主分支直接改；合理的短生命周期分支配合评审能降低冲突，关键是及时同步与清理。",
+    "prompt": "请为下面的任务制定分支与合并计划。检查目标：分支命名、起点、允许改动的目录、需要的测试、同步主分支的时机、合并方式与回滚方案；指出与当前仓库约定的潜在冲突。输出：步骤清单加命令示例（只读或本地创建），并标注需要确认的权限或保护规则。",
+    "related": [
+      "git",
+      "commit",
+      "pull-request"
+    ],
+    "sources": [
+      {
+        "title": "Pro Git · 分支原理",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "pull-request",
+    "category": "开发基础",
+    "zh": "拉取请求",
+    "en": "Pull Request",
+    "aliases": [
+      "PR",
+      "Pull Request",
+      "合并请求",
+      "MR"
+    ],
+    "explanation": "请项目维护者把一组改动合入目标分支的提议。大家可以在同一处看差异、讨论并检查测试结果。",
+    "scenario": "开发者提交 PR 时填写动机、验证方法和遗留疑点，评审者逐文件评论，持续集成通过后再合并。",
+    "misconception": "认为 PR 只是让负责人点同意；PR 是变更说明、自动检查与评审记录的载体，评审应关注正确性、范围和可维护性。",
+    "prompt": "请审查下面 PR 的标题、描述和差异摘要。检查目标：描述是否包含动机、验证方法与遗留疑点；是否超出任务范围；是否缺测试、文档或迁移说明；列出必须修改项与可选建议。输出：按“阻断合并”“建议改进”“待确认”三组列出，并给出一句合并前结论。",
+    "related": [
+      "branch",
+      "code-review",
+      "ci-cd"
+    ],
+    "sources": [
+      {
+        "title": "GitHub · 拉取请求",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "smoke-test",
+    "category": "测试质量",
+    "zh": "冒烟测试",
+    "en": "Smoke Test",
+    "aliases": [
+      "Smoke Test",
+      "冒烟检查",
+      "构建验证测试"
+    ],
+    "explanation": "新版本出来后，先快速试一遍最关键的功能，判断它是否值得继续深入测试。",
+    "scenario": "新版本部署到预发环境后，自动运行登录、首页加载和下单入口三条冒烟用例；任一失败即停止后续测试并通知负责人。",
+    "misconception": "把冒烟测试当成完整回归测试；它只回答系统是否基本可用，不能证明细节正确，后续仍需单元、集成与回归测试。",
+    "prompt": "请为下面的系统列出不超过 8 条冒烟测试用例。检查目标：每条包含前置条件、步骤、预期结果与失败后的处理；只覆盖最关键路径；标注哪些步骤可自动化。输出：编号表格加一段“退出标准”（全部通过才继续）。",
+    "related": [
+      "regression-test",
+      "e2e-test",
+      "ci-cd"
+    ],
+    "sources": [
+      {
+        "title": "Atlassian · 软件测试类型",
+        "url": "https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "unit-test",
+    "category": "测试质量",
+    "zh": "单元测试",
+    "en": "Unit Test",
+    "aliases": [
+      "Unit Test",
+      "单测",
+      "单元测试用例"
+    ],
+    "explanation": "单独检查一小块代码的行为。例如只给计算折扣的函数传入几个价格，看结果是否符合规则。",
+    "scenario": "价格计算函数新增折扣规则后，开发者补充正常值、零数量、负数和舍入边界的单元测试，在毫秒级完成验证。",
+    "misconception": "认为覆盖率越高单元测试越好；高覆盖率可能只是执行了代码而未校验行为，关键是断言是否覆盖重要输入、边界与失败路径。",
+    "prompt": "请为下面的函数生成单元测试。检查目标：列出至少 6 个用例，覆盖正常路径、边界值、非法输入和依赖失败；每个用例写明输入、预期输出或异常及断言点；不得依赖真实网络或数据库。输出：用例表加对应测试代码，并说明需要 mock 的依赖。",
+    "related": [
+      "integration-test",
+      "tdd",
+      "regression-test"
+    ],
+    "sources": [
+      {
+        "title": "Martin Fowler · 单元测试",
+        "url": "https://martinfowler.com/bliki/UnitTest.html",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "integration-test",
+    "category": "测试质量",
+    "zh": "集成测试",
+    "en": "Integration Test",
+    "aliases": [
+      "Integration Test",
+      "集成测试用例",
+      "联调测试"
+    ],
+    "explanation": "把几个部分接起来测试，看看它们交换数据、处理错误时能否配合。",
+    "scenario": "订单服务与数据库、消息队列一起启动，测试提交订单后库存扣减和消息发送是否按顺序完成，失败时事务是否正确回滚。",
+    "misconception": "把集成测试当成把所有外部系统都换成 mock；完全隔离后测到的仍是单元逻辑，集成测试应有选择地使用真实数据库或容器化依赖。",
+    "prompt": "请为下面的调用链设计集成测试方案。检查目标：列出参与组件、哪些用真实实例、哪些用测试替身、测试数据准备与清理、断言点、超时与重试；给出可重复运行的命令或配置思路。输出：方案要点表加 3 条核心用例，并标注环境要求。",
+    "related": [
+      "unit-test",
+      "e2e-test",
+      "backend"
+    ],
+    "sources": [
+      {
+        "title": "Martin Fowler · 集成测试",
+        "url": "https://martinfowler.com/bliki/IntegrationTest.html",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "e2e-test",
+    "category": "测试质量",
+    "zh": "端到端测试",
+    "en": "End-to-End Test",
+    "aliases": [
+      "E2E Test",
+      "端到端测试",
+      "E2E"
+    ],
+    "explanation": "沿着用户实际操作的路径，从起点一直检查到最终结果。例如从搜索商品到下单成功。",
+    "scenario": "发布前用浏览器自动化完成注册、登录、加购、支付（测试环境）、查看订单的全流程，并检查页面文案与订单状态。",
+    "misconception": "认为端到端测试可以覆盖所有细节且越多越好；它维护成本高、失败定位慢，应聚焦少量关键用户旅程，细节交给下层测试。",
+    "prompt": "请为下面的用户故事设计端到端测试。检查目标：前置数据、起点页面、关键步骤、每步断言、清理方式、失败截图或日志要求；识别易波动的等待点并给出稳定的等待策略；只覆盖一条核心旅程。输出：步骤表加一份测试脚本框架（不运行真实支付）。",
+    "related": [
+      "integration-test",
+      "smoke-test",
+      "frontend"
+    ],
+    "sources": [
+      {
+        "title": "Atlassian · 软件测试类型",
+        "url": "https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "regression-test",
+    "category": "测试质量",
+    "zh": "回归测试",
+    "en": "Regression Test",
+    "aliases": [
+      "Regression Test",
+      "回归",
+      "回归验证"
+    ],
+    "explanation": "修改软件后重测相关功能，检查之前能用的行为有没有被这次改动破坏。",
+    "scenario": "修复日期解析缺陷后，开发者把该缺陷的最小复现加入回归集，并在每次合并请求中自动运行相关模块的回归测试。",
+    "misconception": "认为回归测试只在发布前跑一次全量即可；回归范围应随改动风险评估，高频运行关键子集，并持续补充缺陷用例，否则旧问题会复发。",
+    "prompt": "请根据下面的变更说明和已有测试清单确定回归范围。检查目标：按受影响模块映射测试用例，标出高风险路径、缺失的缺陷复现用例与需新增的测试；不得声称跑过未运行的测试。输出：回归矩阵（变更、受影响功能、用例、理由）加执行顺序与通过标准。",
+    "related": [
+      "smoke-test",
+      "unit-test",
+      "ci-cd"
+    ],
+    "sources": [
+      {
+        "title": "IBM · 回归测试",
+        "url": "https://www.ibm.com/think/topics/regression-testing",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "tdd",
+    "category": "测试质量",
+    "zh": "测试驱动开发",
+    "en": "Test-Driven Development",
+    "aliases": [
+      "TDD",
+      "测试驱动开发",
+      "测试先行"
+    ],
+    "explanation": "每次先写一个能暴露缺失行为的失败测试，再用最少的代码让它通过，最后在测试保护下整理代码。",
+    "scenario": "实现密码强度校验时，开发者先写“少于 8 位应拒绝”的失败测试，再实现最小逻辑，最后补充多种输入并重构校验函数。",
+    "misconception": "认为 TDD 能自动保证设计优秀或不需要其他测试；TDD 主要改善局部可测性与反馈节奏，架构、集成与验收仍需独立验证。",
+    "prompt": "请用 TDD 节奏完成下面的小功能。检查目标：先列出至少 3 个按优先级排列的失败测试用例，再给出让每个用例逐步通过的最小实现计划，最后列重构点；每步写明要运行的测试命令与预期结果。输出：红绿重构三阶段清单，不要一次写出完整实现。",
+    "related": [
+      "unit-test",
+      "regression-test",
+      "code-review"
+    ],
+    "sources": [
+      {
+        "title": "Martin Fowler · 测试驱动开发",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "code-review",
+    "category": "测试质量",
+    "zh": "代码评审",
+    "en": "Code Review",
+    "aliases": [
+      "Code Review",
+      "代码审查",
+      "CR"
+    ],
+    "explanation": "检查一组代码改动是否满足需求，寻找会出错或难以维护的地方，并说明依据和改进办法。",
+    "scenario": "合并请求中，评审者先核对变更是否匹配任务，再逐文件检查边界条件与错误处理，把阻断问题与风格建议分开标注。",
+    "misconception": "把代码评审当作挑错或格式检查；评审应尊重作者上下文，区分必须修改与可选建议，并确认验证证据，而不是替作者重写。",
+    "prompt": "请评审下面的代码差异。检查目标：正确性与边界条件、错误处理、安全与隐私、测试覆盖、命名与可维护性、是否超出变更范围；按严重级别分组（阻断、建议、疑问），每条引用具体文件或行并给出修改建议；不得编造未看到的上下文。输出：评审意见列表加总体结论（可合并或需修改）。",
+    "related": [
+      "pull-request",
+      "commit",
+      "tdd"
+    ],
+    "sources": [
+      {
+        "title": "Google · 代码评审指南",
+        "url": "https://google.github.io/eng-practices/review/reviewer/",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "mvp",
+    "category": "产品工程",
+    "zh": "最小可行产品",
+    "en": "Minimum Viable Product",
+    "aliases": [
+      "MVP",
+      "最小可行产品",
+      "最小可用产品"
+    ],
+    "explanation": "用尽可能小的投入，让真实用户试用并检验一项关键假设的产品版本。",
+    "scenario": "团队想验证“自动整理会议待办”是否有需求，先做只支持粘贴文本并导出清单的网页，邀请 10 位目标用户试用并观察是否重复使用。",
+    "misconception": "把 MVP 当成省略测试和安全的半成品；MVP 应完整走通核心价值路径，只是主动缩小范围，并保留基本质量与数据保护。",
+    "prompt": "请把下面的产品想法收敛为 MVP 方案。检查目标：核心假设、目标用户、必须完成的单一价值路径、明确不做的功能、验证指标、时间盒与停止条件；区分“可验证”与“无法判断成功”。输出：一页式方案加验证实验表（假设、动作、指标、阈值），不要列长期路线图。",
+    "related": [
+      "deployment",
+      "smoke-test"
+    ],
+    "sources": [
+      {
+        "title": "Agile Alliance · MVP",
+        "url": "https://agilealliance.org/glossary/mvp/",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "ci-cd",
+    "category": "产品工程",
+    "zh": "持续集成与持续交付",
+    "en": "Continuous Integration and Continuous Delivery",
+    "aliases": [
+      "CI/CD",
+      "持续集成",
+      "持续交付",
+      "持续部署"
+    ],
+    "explanation": "持续集成让频繁合入的改动自动接受构建和测试。CD 可指持续交付（随时可以发布），也可指持续部署（达标后自动上线）。",
+    "scenario": "每次合并请求触发自动检查：安装依赖、运行单元与集成测试、构建镜像；通过后产物进入预发环境，部署生产需人工批准。",
+    "misconception": "把 CI/CD 等同于每次提交都直接上生产；持续交付通常保留发布批准，自动部署也只是其中一种选择，关键在可重复流水线与快速反馈。",
+    "prompt": "请审查下面的流水线配置或需求。检查目标：触发条件、步骤依赖、缓存与超时、测试失败是否阻断、密钥如何注入、产物如何传递、回滚与人工批准点；指出不可重复或泄露凭据的风险。输出：问题清单加一版分阶段流水线草图（阶段、命令、通过条件、失败处理）。",
+    "related": [
+      "deployment",
+      "smoke-test",
+      "environment-variable"
+    ],
+    "sources": [
+      {
+        "title": "Red Hat · CI/CD",
+        "url": "https://www.redhat.com/en/topics/devops/what-is-ci-cd",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "deployment",
+    "category": "产品工程",
+    "zh": "部署",
+    "en": "Deployment",
+    "aliases": [
+      "Deployment",
+      "上线",
+      "发布部署"
+    ],
+    "explanation": "把选定的软件版本放到目标环境，让它能在那里运行。例如把构建出的网页放到静态托管服务上。",
+    "scenario": "新版本镜像部署到预发环境后先做健康检查和冒烟测试，通过后再按批次切换到生产，并保留旧版本以便回滚。",
+    "misconception": "认为部署就是把文件复制到服务器；可复现部署还包括环境配置、依赖版本、迁移步骤、验证与回滚预案，否则故障时难以恢复。",
+    "prompt": "请为下面的服务编写部署前检查表与回滚步骤。检查目标：版本与构建物标识、环境配置来源、数据库迁移及回滚、健康检查、流量切换方式、监控指标、负责人和停止条件；区分“本次必须完成”与“后续改进”。输出：检查表加编号回滚流程，不执行真实部署命令。",
+    "related": [
+      "ci-cd",
+      "environment-variable",
+      "smoke-test"
+    ],
+    "sources": [
+      {
+        "title": "AWS · CodeDeploy 部署实例",
+        "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "environment-variable",
+    "category": "产品工程",
+    "zh": "环境变量",
+    "en": "Environment Variable",
+    "aliases": [
+      "Env Var",
+      "环境变量",
+      "环境配置变量"
+    ],
+    "explanation": "程序运行时可以按名称读取的外部配置。例如同一份程序在不同电脑上可以读取不同的服务地址。",
+    "scenario": "应用启动时读取 APP_ENV 与数据库连接地址，本地用 .env 文件加载，生产环境由部署平台注入，仓库只提交示例文件。",
+    "misconception": "认为放进环境变量的内容天然安全或随便命名都行；环境变量可能出现在日志、进程列表或错误报告中，仍需最小权限、脱敏与明确命名。",
+    "prompt": "请审查下面的配置清单。检查目标：区分公开配置与敏感信息、命名是否清晰、是否提供示例与类型说明、缺失时如何失败、日志是否会打印敏感值、本地与部署环境如何注入；列出应移除或轮换的项。输出：分类表加修订后的变量清单（只写占位值）和校验步骤。",
+    "related": [
+      "deployment",
+      "ci-cd",
+      "backend"
+    ],
+    "sources": [
+      {
+        "title": "Node.js · 环境变量",
+        "url": "https://nodejs.org/api/environment_variables.html",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "slug": "harness-engineering",
+    "category": "产品工程",
+    "zh": "智能体运行框架工程",
+    "en": "Harness Engineering",
+    "aliases": [
+      "Harness Engineering",
+      "Agent Harness",
+      "驾驭工程",
+      "智能体工程"
+    ],
+    "explanation": "为编码智能体准备项目说明、工具权限、测试和反馈，让它知道如何工作、如何发现错误。这是一类工程实践，中文译名尚未统一。",
+    "scenario": "团队让编程智能体修复缺陷时，为其配置只读检索工具、受限写入权限、测试命令、失败重试上限与人工审批点，并用一组固定任务评估修复成功率与误改率。",
+    "misconception": "把 Harness Engineering 理解成硬件测试线束或单纯的提示词模板；在智能体语境中，它指模型之外的工具、上下文管理、权限和验证闭环的设计，不能由换一个更强模型完全替代。",
+    "prompt": "请审查下面智能体项目的运行框架。检查目标：工具清单与权限边界、上下文供给与裁剪、任务分解与状态记录、失败检测与重试策略、人工接管点、评测集与指标、审计日志；把问题分为“导致错误结果”“导致不可观察”“效率问题”。输出：分级问题清单加一版最小改进方案，每项给出可验证的检查方式。",
+    "related": [
+      "agent",
+      "mcp",
+      "subagent"
+    ],
+    "sources": [
+      {
+        "title": "OpenAI · Harness Engineering 实践",
+        "url": "https://openai.com/index/harness-engineering/",
+        "status": "verified"
+      }
+    ]
+  }
+]
