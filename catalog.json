@@ -1,0 +1,42 @@
+{
+  "AI 基础": [
+    "llm",
+    "token",
+    "context-window",
+    "hallucination",
+    "system-prompt"
+  ],
+  "AI 工具": [
+    "agent",
+    "mcp",
+    "skill",
+    "subagent",
+    "cli",
+    "api"
+  ],
+  "开发基础": [
+    "frontend",
+    "backend",
+    "database",
+    "git",
+    "commit",
+    "branch",
+    "pull-request"
+  ],
+  "测试质量": [
+    "smoke-test",
+    "unit-test",
+    "integration-test",
+    "e2e-test",
+    "regression-test",
+    "tdd",
+    "code-review"
+  ],
+  "产品工程": [
+    "mvp",
+    "ci-cd",
+    "deployment",
+    "environment-variable",
+    "harness-engineering"
+  ]
+}
