@@ -5,12 +5,16 @@
   "scripts": {
     "build": "node build.js",
     "test": "node --test test/*.test.js",
-    "preview": "node preview.js"
+    "preview": "node preview.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:fixture": "node test/fixture.js"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
-    "playwright-core": "1.66.1"
+    "@types/node": "22.20.8",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
   }
 }

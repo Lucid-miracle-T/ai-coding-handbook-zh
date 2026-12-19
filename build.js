@@ -1,19 +1,30 @@
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,rmSync} from 'node:fs'
-import {validate} from './validate.js'
+import {validate,validateCatalog} from './validate.js'
+/** @param {string} p @returns {unknown} */
 const read=p=>JSON.parse(readFileSync(p,'utf8'))
-const groups=read('catalog.json')
+const groups=validateCatalog(read('catalog.json'))
 const rows=validate(read('content/terms.json'),groups)
-const bySlug=id=>rows.find(x=>x.slug===id)
+/** @param {string} id */
+const bySlug=id=>{
+  const term=rows.find(x=>x.slug===id)
+  if(!term)throw new Error('Missing term: '+id)
+  return term
+}
 const terms=Object.values(groups).flat().map(bySlug)
+/** @param {string} s */
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+/** @template T @param {T[]} a @param {(value:T,index:number)=>string} f */
 const map=(a,f)=>a.map(f).join('')
+/** @param {number} n */
 const num=n=>String(n).padStart(2,'0')
+/** @param {import('./types/content.js').Term} t */
 const name=t=>esc(t.zh)+' <span lang="en">'+esc(t.en)+'</span>'
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist')
 copyFileSync('LICENSE','dist/LICENSE.txt')
 writeFileSync('dist/.nojekyll','')
 for(const file of ['style.css','app.js'])copyFileSync(file,'dist/'+file)
+/** @param {string} body @param {import('./types/content.js').Term} [t] */
 function page(body,t){
   const base=t?'../../':'./'
   const dir=t?'dist/terms/'+t.slug:'dist'
@@ -35,15 +46,16 @@ page(`<section class="intro"><div class="label">FIELD GUIDE　/　开发者词�
 // 正文只链接每个概念第一次出现的位置。避免把日常动词误作别名。
 const labels=new Map(terms.map(t=>[t.zh,t.slug]))
 for(const [label,id] of Object.entries({Git:'git',PR:'pull-request',MCP:'mcp',API:'api',命令行:'cli',持续交付:'ci-cd',持续部署:'ci-cd'})){
-  if(bySlug(id))labels.set(label,id)
+  if(rows.some(t=>t.slug===id))labels.set(label,id)
 }
 const pattern=new RegExp([...labels.keys()].sort((a,b)=>b.length-a.length)
   .map(s=>/^[A-Za-z]+$/.test(s)?'\\b'+s+'\\b':s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu')
 for(const t of terms){
   const seen=new Set([t.slug])
+  /** @param {string} s */
   const prose=s=>esc(s).replace(pattern,label=>{
     const id=labels.get(label)
-    if(seen.has(id))return label
+    if(id===undefined || seen.has(id))return label
     seen.add(id)
     return '<a class="term" href="../'+id+'/">'+label+'</a>'
   })

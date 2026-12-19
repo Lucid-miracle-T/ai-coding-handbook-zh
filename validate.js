@@ -1,29 +1,77 @@
 import assert from 'node:assert/strict'
-const string = x => typeof x === 'string' && x.trim() === x && x.length && !/[<>\x00-\x1f]/.test(x)
-export function validate(rows, groups) {
-  assert(groups && typeof groups==='object' && !Array.isArray(groups))
+
+/** @typedef {import('./types/content.js').Term} Term */
+/** @typedef {import('./types/content.js').Catalog} Catalog */
+
+/** @param {unknown} x @returns {x is string} */
+const string = x => typeof x === 'string' && x.trim() === x && x.length > 0 && !/[<>\x00-\x1f]/.test(x)
+/** @param {unknown} x @returns {x is Record<string, unknown>} */
+const object = x => !!x && typeof x === 'object' && !Array.isArray(x)
+/** @param {unknown} x @returns {x is string[]} */
+const list = x => Array.isArray(x) && Array.from(x).every(string) && new Set(x).size===x.length
+/** Keep in sync with the browser's search normalization. @param {string} s */
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s/_.-]+/g,'')
+
+const termFields = ['slug','category','zh','en','aliases','simple','analogy','explanation','scenario','misconception','prompt','related','sources']
+const sourceFields = ['title','url','status']
+/** @param {Record<string, unknown>} value @param {string[]} allowed @param {string} name */
+function rejectUnknown(value,allowed,name){
+  for(const field of Object.keys(value)) assert(allowed.includes(field),name+' / unknown field: '+field)
+}
+
+/** @param {unknown} groups @returns {Catalog} */
+export function validateCatalog(groups){
+  assert(object(groups),'catalog')
   for(const [name,slugs] of Object.entries(groups)){
-    assert(string(name) && Array.isArray(slugs) && slugs.length && slugs.every(string),'category')
+    assert(string(name) && list(slugs) && slugs.length,'category')
   }
-  const all = Object.values(groups).flat()
-  assert(Array.isArray(rows) && rows.length === all.length && rows.length)
-  const ids = new Set(rows.map(t=>t.slug))
-  assert.equal(ids.size, rows.length)
-  for(const t of rows){
-    const check = (ok,k)=>assert(ok, t.slug+' / '+k)
-    check(string(t.category) && string(t.slug) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug) && Object.hasOwn(groups,t.category) && groups[t.category].includes(t.slug),'catalog')
-    for(const k of ['zh','en','simple','explanation','scenario','misconception']) check(string(t[k]),k)
-    check(/[一-龥]/.test(t.zh) && /[a-z]/i.test(t.en),'names')
+  // Every own value was checked with list above.
+  return /** @type {Catalog} */ (groups)
+}
+
+/** @param {unknown} rows @param {unknown} catalog @returns {Term[]} */
+export function validate(rows,catalog) {
+  const groups=validateCatalog(catalog)
+  const all=Object.values(groups).flat()
+  assert(Array.isArray(rows) && rows.length===all.length && rows.length,'term count')
+  const records=/** @type {unknown[]} */ (rows)
+  assert(records.every(object),'term object')
+  const ids=new Set(records.map(t=>t.slug))
+  assert.equal(ids.size,records.length,'duplicate slug')
+  /** @type {Map<string,string>} */
+  const names=new Map()
+  for(const t of records){
+    assert(string(t.slug) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug),'slug')
+    const slug=t.slug
+    rejectUnknown(t,termFields,slug)
+    /** @param {unknown} ok @param {string} k */
+    const check=(ok,k)=>assert(ok,slug+' / '+k)
+    assert(string(t.category) && Object.hasOwn(groups,t.category) && groups[t.category].includes(slug),slug+' / catalog')
+    for(const k of ['simple','explanation','scenario','misconception']) check(string(t[k]),k)
+    assert(string(t.zh) && string(t.en) && /[一-龥]/.test(t.zh) && /[a-z]/i.test(t.en),slug+' / names')
     check(t.analogy===null || string(t.analogy),'analogy')
     check(t.prompt===null || string(t.prompt),'prompt')
-    for(const a of [t.aliases,t.related]) check(Array.isArray(a) && a.every(string) && new Set(a).size===a.length,'list')
-    check(t.related.length && t.related.every(id=>ids.has(id)&&id!==t.slug),'related')
-    check(Array.isArray(t.sources) && t.sources.length,'sources')
-    for(const s of t.sources){
-      check(string(s.url) && string(s.title) && ['verified','pending'].includes(s.status),'source')
+    assert(list(t.aliases) && list(t.related),slug+' / list')
+    check(t.related.length && t.related.every(id=>ids.has(id)&&id!==slug),'related')
+    for(const label of [slug,t.zh,t.en,...t.aliases]){
+      const key=normalize(label)
+      check(key.length,'empty normalized search name')
+      const previous=names.get(key)
+      check(previous===undefined || previous===slug,'search collision: '+label+' / '+previous)
+      names.set(key,slug)
+    }
+    assert(Array.isArray(t.sources) && t.sources.length,slug+' / sources')
+    const urls=new Set()
+    for(const s of /** @type {unknown[]} */ (t.sources)){
+      assert(object(s),slug+' / source object')
+      rejectUnknown(s,sourceFields,slug+' / source')
+      assert(string(s.url) && string(s.title) && (s.status==='verified'||s.status==='pending'),slug+' / source')
       const u=new URL(s.url)
       check(u.protocol==='https:' && !u.username && !u.password,'url')
+      check(!urls.has(u.href),'duplicate source: '+u.href)
+      urls.add(u.href)
     }
   }
-  return rows
+  // All required fields and nested values have now been checked.
+  return /** @type {Term[]} */ (rows)
 }

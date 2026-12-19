@@ -21,7 +21,10 @@ test('project prefix, responsive navigation, search and clipboard',async t=>{
   t.after(()=>server.close())
   await once(server,'listening')
   const root='http://127.0.0.1:'+server.address().port+prefix
-  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge'})
+  const channel=process.env.BROWSER_CHANNEL
+  const executablePath=process.env.BROWSER_EXECUTABLE
+  assert(!(channel && executablePath),'Choose BROWSER_CHANNEL or BROWSER_EXECUTABLE, not both')
+  const browser=await chromium.launch({channel,executablePath})
   t.after(()=>browser.close())
   const page=await browser.newPage({permissions:['clipboard-read','clipboard-write']})
   const errors=[]
@@ -36,7 +39,7 @@ test('project prefix, responsive navigation, search and clipboard',async t=>{
     assert.equal(await page.locator('.grid').evaluate(e=>getComputedStyle(e).display),'grid')
     const input=page.locator('input')
     const pr=data.find(x=>x.slug==='pull-request')
-    for(const q of [pr.zh,'Pull Request','pr']){
+    for(const q of [pr.zh,'Pull Request','pr','ＰＲ','P-R']){
       await input.fill(q)
       assert(await page.locator('a[href="terms/pull-request/"]').isVisible())
     }

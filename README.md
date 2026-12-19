@@ -27,7 +27,20 @@ npm run preview
 打开 [本地目录](http://127.0.0.1:4173/ai-coding-handbook-zh/)，用 Ctrl+C 结束服务。构建会重建 dist，勿在该目录保存手工修改。目录页按 / 聚焦搜索框。复制需要安全上下文（HTTPS 或本机回环地址），被拒绝时可手动复制选中的文本。
 
 ## 验证
-在已安装 Edge 的机器执行 npm ci、npm run build、npm test。其他 Chromium 通道可通过 BROWSER_CHANNEL 指定，例如 chrome。测试会在无头浏览器中读写剪贴板，运行前保存重要剪贴板内容。node test/fixture.js 用两条独立样本验证模板。测试不访问外部参考站点。
+开发检查使用 Node.js 22 或更新版本（TypeScript 只用于检查现有数据校验器、静态生成器及类型夹具，不生成代码），不会增加站点运行依赖。
+
+```sh
+npm ci
+npm run typecheck
+npm run build
+npx --no-install playwright-core install chromium
+npm test
+npm run test:fixture
+```
+
+Linux 如缺系统依赖，可使用 `npx --no-install playwright-core install --with-deps chromium`。无头回归默认使用 Playwright 管理的 Chromium，也可通过 BROWSER_CHANNEL 选用已安装的 chrome/msedge，或通过 BROWSER_EXECUTABLE 指定兼容 Chromium 的可执行文件路径（二者不可同时使用）。测试在隔离浏览器中检查剪贴板，使用系统浏览器前仍建议保存重要剪贴板内容。夹具测试使用两条独立样本并清理临时目录；测试不访问外部参考站点。
+
+GitHub Actions 在 push 和 PR 上进行类型检查、构建和两套回归，不自动部署。
 
 ## 发布方式
 
