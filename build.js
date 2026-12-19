@@ -32,7 +32,7 @@ function page(body,t){
   writeFileSync(dir+'/index.html',`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t?esc(t.zh)+' · ':''}AI 编程手册</title><link rel="stylesheet" href="${base}style.css"><script defer src="${base}app.js"></script>
-<body id="top"><header><a href="${base}"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.2 · 公开测试</small></header>
+<body id="top"><header><a href="${base}"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.3 · 公开测试</small></header>
 <main>${body}</main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>`)
 }
 page(`<section class="intro"><div class="label">FIELD GUIDE　/　开发者词典</div><h1>读懂 AI 编程术语<span>。</span></h1>
