@@ -4,7 +4,8 @@
     "token",
     "context-window",
     "hallucination",
-    "system-prompt"
+    "system-prompt",
+    "context-compaction"
   ],
   "AI 工具": [
     "agent",
@@ -12,7 +13,9 @@
     "skill",
     "subagent",
     "cli",
-    "api"
+    "api",
+    "hook",
+    "sandbox"
   ],
   "开发基础": [
     "frontend",
@@ -21,7 +24,9 @@
     "git",
     "commit",
     "branch",
-    "pull-request"
+    "pull-request",
+    "worktree",
+    "diff"
   ],
   "测试质量": [
     "smoke-test",
@@ -30,7 +35,10 @@
     "e2e-test",
     "regression-test",
     "tdd",
-    "code-review"
+    "code-review",
+    "type-check",
+    "lint",
+    "eval"
   ],
   "产品工程": [
     "mvp",

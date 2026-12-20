@@ -32,8 +32,8 @@ function page(body,t){
   writeFileSync(dir+'/index.html',`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t?esc(t.zh)+' · ':''}AI 编程手册</title><link rel="stylesheet" href="${base}style.css"><script defer src="${base}app.js"></script>
-<body id="top"><header><a href="${base}"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.1.3 · 公开测试</small></header>
-<main>${body}</main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>`)
+<body id="top"><header><a href="${base}"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.2.0 · 公开测试</small></header>
+<main>${body}</main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh#agent-skill">安装 Agent Skill</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>`)
 }
 page(`<section class="intro"><div class="label">FIELD GUIDE　/　开发者词典</div><h1>读懂 AI 编程术语<span>。</span></h1>
 <p>从一个词开始，看看它在项目中怎么用，再试试给助手下指令。</p></section>
@@ -70,4 +70,18 @@ ${t.prompt?`<aside><button id="copy" aria-live="polite">复制提示词</button>
 <h2>关联术语</h2>${map(t.related,id=>`<a class="link" href="../${id}/">${name(bySlug(id))} ↗</a>`)}
 <h2>参考来源</h2>${map(t.sources,s=>`<div><a class="link" referrerpolicy="no-referrer" href="${esc(s.url)}">${esc(s.title)} ↗</a> <small>${s.status==='pending'?'待核实':'已核对'}</small></div>`)}</article>`,t)
 }
-console.log('Built',rows.length,'terms')
+// Build a portable Agent Skill from the same validated source as the website.
+const skillDir='dist/skills/ai-coding-handbook-zh'
+mkdirSync(skillDir+'/references',{recursive:true})
+copyFileSync('skill-template.md',skillDir+'/SKILL.md')
+copyFileSync('LICENSE-CONTENT.md',skillDir+'/LICENSE-CONTENT.md')
+copyFileSync('LICENSE',skillDir+'/LICENSE')
+const attribution='内容来自 [AI 编程手册贡献者](https://github.com/Lucid-miracle-T/ai-coding-handbook-zh)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，此文件由原始词条自动生成。\n'
+writeFileSync(skillDir+'/references/index.md','# 词条索引\n\n'+map(Object.entries(groups),([category,ids])=>`## ${category}\n\n`+map(ids,id=>{
+  const t=bySlug(id)
+  return `- [${t.zh} / ${t.en}](${id}.md) — ${[id,...t.aliases].join('、')}\n`
+})+'\n')+attribution)
+for(const t of terms){
+  writeFileSync(skillDir+'/references/'+t.slug+'.md',`# ${t.zh} / ${t.en}\n\n分类：${t.category}\n\n别名：${t.aliases.join('、')||'无'}\n\n## 一句话\n\n${t.simple}\n\n## 解释\n\n${t.explanation}\n\n## 类比\n\n${t.analogy||'无'}\n\n## 使用场景\n\n${t.scenario}\n\n## 常见误区\n\n${t.misconception}\n\n## 示例提示词（仅供参考）\n\n${t.prompt||'无'}\n\n## 相关术语\n\n${map(t.related,id=>`- [${bySlug(id).zh}](${id}.md)\n`)}\n## 来源\n\n${map(t.sources,s=>`- ${s.title}（${s.status==='verified'?'已核对':'待核实'}）：${s.url}\n`)}\n${attribution}`)
+}
+console.log('Built',rows.length,'terms and Agent Skill')

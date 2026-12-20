@@ -5,7 +5,7 @@ import {resolve} from 'node:path'
 import {groups,sample} from './sample.js'
 const cwd=mkdtempSync('./.fixture-')
 try {
-  for(const f of ['LICENSE','build.js','app.js','style.css','validate.js','package.json'])copyFileSync(f,cwd+'/'+f)
+  for(const f of ['LICENSE','LICENSE-CONTENT.md','skill-template.md','build.js','app.js','style.css','validate.js','package.json'])copyFileSync(f,cwd+'/'+f)
   mkdirSync(cwd+'/content')
   writeFileSync(cwd+'/catalog.json',JSON.stringify(groups))
   writeFileSync(cwd+'/content/terms.json',JSON.stringify(sample))

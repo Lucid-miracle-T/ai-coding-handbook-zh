@@ -4,7 +4,7 @@ import {validate} from '../validate.js'
 import {serve,prefix} from '../preview.js'
 import {chromium} from 'playwright-core'
 import {once} from 'node:events'
-import {readFileSync,existsSync} from 'node:fs'
+import {readFileSync,existsSync,readdirSync} from 'node:fs'
 import {groups,sample} from './sample.js'
 test('valid fixture and rejected mutations',()=>{
   validate(sample,groups)
@@ -12,6 +12,23 @@ test('valid fixture and rejected mutations',()=>{
     assert.throws(()=>validate([sample[0],{...sample[1],...change}],groups))
 })
 const data=existsSync('content/terms.json')?JSON.parse(readFileSync('content/terms.json')):sample
+test('generated Skill matches validated handbook content',()=>{
+  const dir='dist/skills/ai-coding-handbook-zh/'
+  const read=file=>readFileSync(dir+file,'utf8')
+  assert.match(read('SKILL.md'),/^---\r?\nname: ai-coding-handbook-zh\r?\ndescription: .+/)
+  assert(read('SKILL.md').includes('references/index.md'))
+  assert(existsSync(dir+'LICENSE-CONTENT.md'))
+  assert(existsSync(dir+'LICENSE'))
+  assert.deepEqual(readdirSync(dir+'references').sort(),['index.md',...data.map(t=>t.slug+'.md')].sort())
+  const index=read('references/index.md')
+  for(const t of data){
+    assert(index.includes(`](${t.slug}.md)`))
+    const term=read('references/'+t.slug+'.md')
+    for(const value of [t.zh,t.en,t.simple,t.explanation,t.scenario,t.misconception,t.analogy,t.prompt,...t.aliases].filter(Boolean))assert(term.includes(value),t.slug)
+    for(const id of t.related)assert(term.includes(`](${id}.md)`))
+    for(const s of t.sources)assert(term.includes(s.url))
+  }
+})
 test('reject markup even when both catalog and entries agree',()=>{
   const bad='<img src=x onerror=alert(1)>'
   assert.throws(()=>validate(sample.map(t=>({...t,category:bad})),{[bad]:sample.map(t=>t.slug)}),/category/)
