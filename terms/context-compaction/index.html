@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上下文压缩 · AI 编程手册</title><link rel="stylesheet" href="../../style.css"><script defer src="../../app.js"></script>
+<body id="top"><header><a href="../../"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.2.0 · 公开测试</small></header>
+<main><article><a href="../../">← 全部术语</a>
+<div class="label">AI 基础　 /　06</div>
+<h1>上下文压缩 <span lang="en">Context Compaction</span></h1><small>也称　上下文精简 · Compaction</small>
+<p class="lead">把较长的对话和工作记录整理成较短的上下文，以便继续处理任务。</p>
+<p>压缩可能保留目标、决策和当前进度，却丢失细节。它不是扩大<a class="term" href="../context-window/">上下文窗口</a>，也不能替代仓库中的持久记录。不同工具的策略可能不同。</p>
+<p class="analogy"><strong>打个比方</strong>像把厚厚的会议记录整理为交接笔记。</p>
+<h2>在项目中</h2><p>长期编程对话接近上下文上限时，让 Agent 保留任务约束、文件路径、已验证结果及下一步。</p><h2>常见误区</h2><p>压缩后并不保证记得所有旧信息；关键事实应以实际文件和测试结果为准。</p>
+<aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">请先整理当前任务的目标、已验证事实、未解决问题和关键文件路径，再压缩上下文；继续前重新核对关键事实。</p></aside>
+<h2>关联术语</h2><a class="link" href="../context-window/">上下文窗口 <span lang="en">Context Window</span> ↗</a><a class="link" href="../token/">词元 <span lang="en">Token</span> ↗</a><a class="link" href="../agent/">智能体 <span lang="en">AI Agent</span> ↗</a>
+<h2>参考来源</h2><div><a class="link" referrerpolicy="no-referrer" href="https://learn.chatgpt.com/guides/best-practices?translationFallback=es-419">OpenAI Codex 最佳实践 ↗</a> <small>已核对</small></div></article></main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh#agent-skill">安装 Agent Skill</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>

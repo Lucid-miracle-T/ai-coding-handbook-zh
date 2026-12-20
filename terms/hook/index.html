@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钩子 · AI 编程手册</title><link rel="stylesheet" href="../../style.css"><script defer src="../../app.js"></script>
+<body id="top"><header><a href="../../"><b aria-hidden="true">&lt;/&gt;</b> AI 编程手册</a><small>v0.2.0 · 公开测试</small></header>
+<main><article><a href="../../">← 全部术语</a>
+<div class="label">AI 工具　 /　13</div>
+<h1>钩子 <span lang="en">Hook</span></h1><small>也称　Hooks · 事件钩子</small>
+<p class="lead">在工具的特定事件发生时自动触发配置好的动作。</p>
+<p>在 Agent 工作流中，钩子可以在工具调用前后或其他生命周期事件运行命令或检查。具体事件、权限和执行机制由宿主工具决定。</p>
+<p class="analogy"><strong>打个比方</strong>像门铃响起后自动亮灯。</p>
+<h2>在项目中</h2><p>Agent 修改代码后自动运行格式检查，或在危险命令运行前检查参数。</p><h2>常见误区</h2><p>钩子不是提示词；如果配置了命令，它可能真的执行。不要给未经审核的脚本敏感权限。</p>
+<aside><button id="copy" aria-live="polite">复制提示词</button><h2>试着这样问</h2><p id="prompt">请先检查当前工具支持哪些钩子事件，给出最小的代码检查钩子及测试和撤销方式，不要直接修改全局配置。</p></aside>
+<h2>关联术语</h2><a class="link" href="../agent/">智能体 <span lang="en">AI Agent</span> ↗</a><a class="link" href="../skill/">技能 <span lang="en">Agent Skill</span> ↗</a><a class="link" href="../sandbox/">沙箱 <span lang="en">Sandbox</span> ↗</a><a class="link" href="../lint/">静态规则检查 <span lang="en">Lint</span> ↗</a>
+<h2>参考来源</h2><div><a class="link" referrerpolicy="no-referrer" href="https://code.claude.com/docs/en/hooks-guide?amp=">Claude Code Hooks 指南 ↗</a> <small>已核对</small></div></article></main><footer><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh">AI 编程手册贡献者</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh#agent-skill">安装 Agent Skill</a><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">原创内容 CC BY 4.0</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/blob/main/LICENSE">代码 MIT</a><a href="https://github.com/Lucid-miracle-T/ai-coding-handbook-zh/issues">反馈</a> <a href="#top">回到顶部 ↑</a></footer></body></html>
